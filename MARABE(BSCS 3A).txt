@@ -1,0 +1,118 @@
+Kia Biannca P. Marabe
+BSCS 3A
+
+
+1. Prove that L = { w ∈ {0,1}* | w has an equal number of 0s and 1s } is
+not regular (using equivalence classes)
+
+Proof Idea: We will use the Myhill-Nerode Theorem:
+
+  If a language has infinitely many equivalence classes under ≡ₗ, then
+  it is not regular.
+
+Proof: Let’s define:
+
+-   For each natural number n, define the string w_(n) = 0^(n)1^(n).
+-   Let’s show that all w_(n) belong to different equivalence classes
+    under ≡ₗ.
+
+Assume n ≠ m. Then:
+
+-   Consider z = 1^(n)0^(n)
+
+-   Then:
+
+    -   w_(n)z = 0^(n)1^(n)1^(n)0^(n) has equal number of 0s and 1s ⇒ in
+        L.
+    -   w_(m)z = 0^(m)1^(n)1^(n)0^(n) has not equal number of 0s and 1s
+        ⇒ not in L.
+
+So, w_(n) ≠ w_(m) under ≡ₗ.
+
+Therefore, there are infinitely many equivalence classes, so L is not
+regular.
+
+------------------------------------------------------------------------
+
+2. Prove that L = { aⁿbⁿ | n ≥ 0 } is not regular (using the Pumping
+Lemma)
+
+Pumping Lemma Statement: If L is regular, then there exists a pumping
+length p such that any string s ∈ L with |s| ≥ p can be split into
+s = xyz such that:
+
+-   |xy| ≤ p
+-   |y| > 0
+-   For all i ≥ 0, xy^(i)z ∈ L
+
+Proof: Assume L is regular.
+
+Let p be the pumping length. Choose string:
+
+-   s = a^(p)b^(p) ∈ L
+-   |s| ≥ p
+
+Since |xy| ≤ p, and the first p characters are all ’a’s, ⇒ y contains
+only ’a’s. Let y = a^(k), k ≥ 1
+
+Now, pump y twice (i = 2):
+
+-   xy²z = a^(p + k)b^(p)
+
+This has more a’s than b’s, so it’s not in L.
+
+Contradiction ⇒ L is not regular.
+
+------------------------------------------------------------------------
+
+3. What are Quantifiers in Terms of Language Definition, Theorems, and
+Proofs?
+
+Quantifiers are used to express generality or existence in definitions
+and proofs:
+
+-   Universal Quantifier ( ∀ ): “For all…” Used to state that something
+    is true for every element. Example:
+
+    -   ∀w ∈ L, w has equal number of 0s and 1s.
+
+-   Existential Quantifier ( ∃ ): “There exists…” Used to state that
+    some element satisfies a property. Example:
+
+    -   ∃p such that for all s ∈ L with |s| ≥ p, the pumping lemma
+        holds.
+
+Example in a proof: In the Pumping Lemma, we say:
+
+  If L is regular, then ∃p such that ∀s ∈ L with |s| ≥ p, ∃x,y,z such
+  that… This mixes existential and universal quantifiers.
+
+------------------------------------------------------------------------
+
+4. Justifications in Every Proof Technique (with Example)
+
+Here’s a comparison of different proof techniques with example
+justifications:
+
+  --------------------------------------------------------------------------------
+  Technique        Description             Justification Example
+  ---------------- ----------------------- ---------------------------------------
+  Pumping Lemma    Show contradiction by   “Pumping y increases the number of a’s,
+                   pumping part of a       so the string leaves the language.”
+                   string                  
+
+  Myhill-Nerode    Prove infinitely many   “Each 0ⁿ1ⁿ is distinguishable because
+                   distinguishable strings appending z leads to different
+                                           results.”
+
+  Contradiction    Assume the opposite and “Assume L is regular, but pumping leads
+                   find a contradiction    to an invalid string — contradiction.”
+
+  Direct Proof     Prove a result          “Construct a DFA for the language to
+                   step-by-step logically  prove it’s regular.”
+
+  Counterexample   Show one case that      “The string a^p b^p can’t be pumped —
+                   disproves a claim       so L isn’t regular.”
+  --------------------------------------------------------------------------------
+
+------------------------------------------------------------------------
